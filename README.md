@@ -32,10 +32,9 @@ curl http://localhost:4000/health
 
 Start the three websites in separate terminals with `npm run dev:healthcare-worker`,
 `npm run dev:patient`, and `npm run dev:doctor` (ports 5173, 5174, and 5175).
-For local development only, both worker and doctor log in with
-`iamragav2k7@gmail.com` and password `123456`.
-Configure distinct staff accounts with bcrypt hashes and a strong JWT secret
-in `.env` before deployment. The patient site uses phone plus a requested OTP;
+Configure distinct worker and doctor accounts with bcrypt password hashes and a
+strong JWT secret in `.env` before use. Never reuse development credentials on a
+deployment. The patient site uses phone plus a requested OTP;
 the development provider displays code `123456` and does not send SMS.
 
 Each screening accepts up to six fundus photos. The first photo is the AI input;
